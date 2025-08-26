@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walmart Customer Insights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#003f5c] mb-2">Walmart Customer Insights</h1>
+            <p class="text-lg md:text-xl text-gray-600">A Deep Dive into Shopper Behavior and Preferences</p>
+        </header>
+
+        <section id="kpis" class="mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-5xl font-extrabold text-[#ff6361]">75%</h3>
+                    <p class="text-gray-600 mt-2">Male Shoppers</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-5xl font-extrabold text-[#ffa600]">40%</h3>
+                    <p class="text-gray-600 mt-2">Aged 26-35</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-5xl font-extrabold text-[#bc5090]">City B</h3>
+                    <p class="text-gray-600 mt-2">Is the Largest Market</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="demographics" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#003f5c]">The Walmart Shopper Profile</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">Gender Distribution</h3>
+                    <p class="text-center text-gray-600 mb-4">The customer base is heavily skewed towards male shoppers, who make up three-quarters of all transactions.</p>
+                    <div class="chart-container">
+                        <canvas id="genderChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">Age Distribution</h3>
+                    <p class="text-center text-gray-600 mb-4">Young to middle-aged adults form the core of Walmart's customers, with the 26-35 age group being the largest segment.</p>
+                    <div class="chart-container">
+                        <canvas id="ageChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="purchase-behavior" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#003f5c]">What's in the Cart?</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg lg:col-span-2">
+                    <h3 class="text-xl font-bold mb-4 text-center">Top 10 Product Categories by Revenue</h3>
+                    <p class="text-center text-gray-600 mb-4">A few key product categories drive the majority of sales, with Categories 1, 5, and 8 leading by a significant margin.</p>
+                    <div class="chart-container max-w-4xl h-96">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="additional-demographics" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#003f5c]">More Demographic Insights</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">City Distribution</h3>
+                    <p class="text-center text-gray-600 mb-4">City B is Walmart's largest customer base, followed by City C and City A.</p>
+                    <div class="chart-container">
+                        <canvas id="cityChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">Marital Status</h3>
+                    <p class="text-center text-gray-600 mb-4">The majority of customers are unmarried, which is a key demographic trait.</p>
+                    <div class="chart-container">
+                        <canvas id="maritalChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">Stay in City</h3>
+                    <p class="text-center text-gray-600 mb-4">Most customers have been in their current city for less than 3 years.</p>
+                    <div class="chart-container">
+                        <canvas id="stayChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="segmentation-charts" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#003f5c]">Segment Performance & Behavior</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">Segment vs. Average Spend</h3>
+                    <p class="text-center text-gray-600 mb-4">Big Spenders have the highest average ticket size, followed by the At Risk segment.</p>
+                    <div class="chart-container">
+                        <canvas id="avgSpendChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">Avg. Products Purchased by Segment</h3>
+                    <p class="text-center text-gray-600 mb-4">Frequent Shoppers buy the most products on average, while Big Spenders buy the fewest.</p>
+                    <div class="chart-container">
+                        <canvas id="varietyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gemini-features" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#003f5c]">✨ AI-Powered Insights</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">AI Product Image Generator</h3>
+                    <p class="text-center text-gray-600 mb-4">Generate an image of a top product category using the Gemini API.</p>
+                    <div class="flex flex-col items-center">
+                        <select id="productSelect" class="w-full p-2 mb-4 border rounded-md">
+                            <option value="Product Category 1">Product Category 1</option>
+                            <option value="Product Category 5">Product Category 5</option>
+                            <option value="Product Category 8">Product Category 8</option>
+                        </select>
+                        <button id="generateImageBtn" class="bg-[#58508d] text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-[#7f5e8a] transition-colors">
+                            Generate Product Image ✨
+                        </button>
+                    </div>
+                    <div id="imageResult" class="mt-6 flex justify-center items-center h-64 w-full bg-gray-100 rounded-lg overflow-hidden">
+                        <span id="imageStatus" class="text-gray-500">Image will appear here.</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">AI Marketing Strategy</h3>
+                    <p class="text-center text-gray-600 mb-4">Generate a quick marketing strategy summary for a customer segment.</p>
+                    <div class="flex flex-col items-center">
+                        <select id="segmentSelect" class="w-full p-2 mb-4 border rounded-md">
+                            <option value="Champions">Champions</option>
+                            <option value="Big Spenders">Big Spenders</option>
+                            <option value="Frequent Shoppers">Frequent Shoppers</option>
+                            <option value="At Risk or Low Value">At Risk or Low Value</option>
+                        </select>
+                        <button id="generateStrategyBtn" class="bg-[#ff6361] text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-[#ffa600] transition-colors">
+                            Generate Marketing Strategy ✨
+                        </button>
+                    </div>
+                    <div id="strategyResult" class="mt-6 p-4 h-64 w-full overflow-y-auto bg-gray-100 rounded-lg">
+                        <p id="strategyStatus" class="text-gray-500">Strategy will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 pt-8 border-t border-gray-300">
+            <p class="text-gray-500">Data-driven insights for smarter retail strategies.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const chartColors = ['#003f5c', '#58508d', '#bc5090', '#ff6361', '#ffa600', '#7f5e8a', '#d45087'];
+
+        const tooltipCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const genderCtx = document.getElementById('genderChart').getContext('2d');
+        new Chart(genderCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Male', 'Female'],
+                datasets: [{
+                    label: 'Gender Distribution',
+                    data: [75.31, 24.69],
+                    backgroundColor: [chartColors[0], chartColors[3]],
+                    borderColor: '#fff',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...tooltipCallback.plugins,
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        const ageCtx = document.getElementById('ageChart').getContext('2d');
+        new Chart(ageCtx, {
+            type: 'bar',
+            data: {
+                labels: ['0-17', '18-25', '26-35', '36-45', '46-50', '51-55', '55+'],
+                datasets: [{
+                    label: 'Customer Count',
+                    data: [15102, 99660, 219587, 110013, 45701, 38501, 21504],
+                    backgroundColor: chartColors,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                     ...tooltipCallback.plugins,
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Category 1', 'Category 5', 'Category 8', 'Category 6', 'Category 2', 'Category 3', 'Category 16', 'Category 11', 'Category 10', 'Category 15'],
+                datasets: [{
+                    label: 'Total Purchase Amount (in Billions)',
+                    data: [1.91, 0.94, 0.85, 0.32, 0.27, 0.20, 0.15, 0.11, 0.10, 0.09],
+                    backgroundColor: chartColors[3],
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...tooltipCallback.plugins,
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '₹' + value + 'B';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const cityCtx = document.getElementById('cityChart').getContext('2d');
+        new Chart(cityCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['City A', 'City B', 'City C'],
+                datasets: [{
+                    label: 'City Distribution',
+                    data: [147720, 231173, 171175],
+                    backgroundColor: [chartColors[0], chartColors[3], chartColors[4]],
+                    borderColor: '#fff',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...tooltipCallback.plugins,
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        const maritalCtx = document.getElementById('maritalChart').getContext('2d');
+        new Chart(maritalCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Unmarried (0)', 'Married (1)'],
+                datasets: [{
+                    label: 'Marital Status',
+                    data: [324731, 225337],
+                    backgroundColor: [chartColors[0], chartColors[3]],
+                    borderColor: '#fff',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...tooltipCallback.plugins,
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        const stayCtx = document.getElementById('stayChart').getContext('2d');
+        new Chart(stayCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['0', '1', '2', '3', '4+'],
+                datasets: [{
+                    label: 'Years in City',
+                    data: [74398, 193821, 101838, 95285, 84726],
+                    backgroundColor: chartColors,
+                    borderColor: '#fff',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...tooltipCallback.plugins,
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        const avgSpendCtx = document.getElementById('avgSpendChart').getContext('2d');
+        new Chart(avgSpendCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Champions', ['Big', 'Spenders'], ['Frequent', 'Shoppers'], ['At Risk', 'or Low Value']],
+                datasets: [{
+                    label: 'Average Purchase (₹)',
+                    data: [9223, 12286, 7571, 9468],
+                    backgroundColor: [chartColors[0], chartColors[1], chartColors[2], chartColors[3]]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...tooltipCallback.plugins,
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const varietyCtx = document.getElementById('varietyChart').getContext('2d');
+        new Chart(varietyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Champions', ['Big', 'Spenders'], ['Frequent', 'Shoppers'], ['At Risk', 'or Low Value']],
+                datasets: [{
+                    label: 'Avg. Products Purchased',
+                    data: [5.34, 4.19, 5.93, 5.81],
+                    backgroundColor: [chartColors[0], chartColors[1], chartColors[2], chartColors[3]]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...tooltipCallback.plugins,
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const imageBtn = document.getElementById('generateImageBtn');
+        const imageResult = document.getElementById('imageResult');
+        const imageStatus = document.getElementById('imageStatus');
+        const productSelect = document.getElementById('productSelect');
+
+        imageBtn.addEventListener('click', async () => {
+            const product = productSelect.value;
+            imageStatus.textContent = 'Generating image...';
+            imageResult.innerHTML = '';
+            imageBtn.disabled = true;
+
+            const prompt = `A photorealistic image of a ${product} from a retail store shelf. Focus on the product itself with a clean background.`;
+
+            const payload = {
+                instances: {
+                    prompt: prompt
+                },
+                parameters: {
+                    "sampleCount": 1
+                }
+            };
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+
+            try {
+                let backoff = 1000;
+                let response;
+                for (let i = 0; i < 5; i++) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.status !== 429) break;
+                    await new Promise(resolve => setTimeout(resolve, backoff));
+                    backoff *= 2;
+                }
+                
+                const result = await response.json();
+                const base64Data = result?.predictions?.[0]?.bytesBase64Encoded;
+                if (base64Data) {
+                    const imageUrl = `data:image/png;base64,${base64Data}`;
+                    imageResult.innerHTML = `<img src="${imageUrl}" alt="${product}" class="w-full h-full object-cover rounded-lg"/>`;
+                } else {
+                    imageStatus.textContent = 'Image generation failed. Please try again.';
+                }
+            } catch (error) {
+                imageStatus.textContent = 'An error occurred. Please try again.';
+            } finally {
+                imageBtn.disabled = false;
+            }
+        });
+
+        const strategyBtn = document.getElementById('generateStrategyBtn');
+        const strategyResult = document.getElementById('strategyResult');
+        const strategyStatus = document.getElementById('strategyStatus');
+        const segmentSelect = document.getElementById('segmentSelect');
+
+        strategyBtn.addEventListener('click', async () => {
+            const segment = segmentSelect.value;
+            strategyStatus.textContent = 'Generating strategy...';
+            strategyResult.innerHTML = '';
+            strategyBtn.disabled = true;
+
+            const prompt = `Generate a very brief, actionable marketing strategy summary for the "${segment}" customer segment at a large retail store like Walmart. Include a tagline. The strategy should be direct and concise, focusing on their specific behavior.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            "segment": { "type": "STRING" },
+                            "tagline": { "type": "STRING" },
+                            "strategy": { "type": "STRING" }
+                        }
+                    }
+                }
+            };
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            
+            try {
+                let backoff = 1000;
+                let response;
+                for (let i = 0; i < 5; i++) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.status !== 429) break;
+                    await new Promise(resolve => setTimeout(resolve, backoff));
+                    backoff *= 2;
+                }
+                
+                const result = await response.json();
+                const json = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (json) {
+                    const parsedJson = JSON.parse(json);
+                    strategyResult.innerHTML = `
+                        <h4 class="font-bold text-lg text-[#003f5c] mb-2">${parsedJson.segment}</h4>
+                        <p class="italic text-gray-700 mb-2">"${parsedJson.tagline}"</p>
+                        <p class="text-gray-600">${parsedJson.strategy}</p>
+                    `;
+                } else {
+                    strategyStatus.textContent = 'Strategy generation failed. Please try again.';
+                }
+            } catch (error) {
+                strategyStatus.textContent = 'An error occurred. Please try again.';
+            } finally {
+                strategyBtn.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
